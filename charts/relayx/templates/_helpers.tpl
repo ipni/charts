@@ -1,9 +1,11 @@
 {{- define "relayx.configMapName" -}}
-{{- if .Values.pebbleOptions.configMapName -}}
-{{- .Values.pebbleOptions.configMapName -}}
-{{- else -}}
-{{ .Values.name }}-pebble-options-{{ .Values.pebbleOptions.content | sha256sum | trunc 10 }}
+{{- default (printf "%s-pebble-options" .Values.name) .Values.pebbleOptions.configMapName -}}
 {{- end -}}
+
+{{/* On the pod template, so that changing the Pebble options restarts relayx.
+The ConfigMap keeps one name: Argo CD then has no old one to prune. */}}
+{{- define "relayx.checksum" -}}
+checksum/pebble-options: {{ .Values.pebbleOptions.content | sha256sum }}
 {{- end -}}
 
 {{/* Object metadata only. Never add these to the selector (immutable) or the

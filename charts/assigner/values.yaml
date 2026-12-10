@@ -68,10 +68,9 @@ resources: {}
 config: {}
 configMountPath: /config
 
-# Leave empty: the ConfigMap is named after a hash of its content, so changing
-# it restarts the assigner, which reads its config only at startup. Set it only
-# to give the ConfigMap a fixed name; while set, changing config does NOT restart
-# the assigner.
+# The ConfigMap's name; empty means <name>-config. Changing config restarts
+# the assigner, which reads its config only at startup, through a checksum
+# annotation on the pod.
 configMapName: ""
 
 service:
