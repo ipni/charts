@@ -1,9 +1,11 @@
 {{- define "indexer.configMapName" -}}
-{{- if .Values.configMapName -}}
-{{- .Values.configMapName -}}
-{{- else -}}
-{{- printf "%s-config-%s" .Values.name (.Values.config | toJson | sha256sum | trunc 10) -}}
+{{- default (printf "%s-config" .Values.name) .Values.configMapName -}}
 {{- end -}}
+
+{{/* On the pod template, so that changing config restarts the pod. The
+ConfigMap keeps one name: Argo CD then has no old one to prune. */}}
+{{- define "indexer.checksum" -}}
+checksum/config: {{ .Values.config | toJson | sha256sum }}
 {{- end -}}
 
 {{/* Object metadata only. Never add these to the selector (immutable) or the

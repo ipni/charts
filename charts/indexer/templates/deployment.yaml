@@ -16,10 +16,11 @@ spec:
     metadata:
       labels:
         {{- toYaml .Values.selectorLabels | nindent 8 }}
-      {{- with .Values.podAnnotations }}
       annotations:
+        {{- include "indexer.checksum" . | nindent 8 }}
+        {{- with .Values.podAnnotations }}
         {{- toYaml . | nindent 8 }}
-      {{- end }}
+        {{- end }}
     spec:
       terminationGracePeriodSeconds: {{ .Values.terminationGracePeriodSeconds }}
       {{- with .Values.podSecurityContext }}

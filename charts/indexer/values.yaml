@@ -105,9 +105,8 @@ storage:
 config: {}
 configMountPath: /config
 
-# Leave empty: the ConfigMap is named after a hash of its content, so changing
-# it restarts the indexer. Set it only to give the ConfigMap a fixed name;
-# while set, changing config does NOT restart the indexer.
+# The ConfigMap's name; empty means <name>-config. Changing config restarts
+# the indexer either way, through a checksum annotation on the pod.
 configMapName: ""
 
 # Only expose admin if a route needs it: it also serves write and control

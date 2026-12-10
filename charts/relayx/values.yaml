@@ -68,9 +68,8 @@ pebbleOptions:
   content: ""
   fileName: pebble.options
   mountPath: /pebble
-  # Leave empty: the ConfigMap is named after a hash of its content, so changing
-  # it restarts relayx. Set it only to adopt a running box without a restart;
-  # while set, changing content does NOT restart relayx.
+  # The ConfigMap's name; empty means <name>-pebble-options. Changing content
+  # restarts relayx either way, through a checksum annotation on the pod.
   configMapName: ""
 
 service:
